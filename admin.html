@@ -86,37 +86,19 @@ body{background:#090b0e;color:#edf0f3}
 }
 </style>
 <style>
-:root{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#d7ffe5;background:#050907}
-body{background:radial-gradient(ellipse at top,#0b2115 0%,#050907 58%);color:#d7ffe5}
-.header{background:rgba(4,12,8,.97);border-color:#174b2c;box-shadow:0 4px 24px #00ff6620}
-.brand-title,.topbar h1,.list-heading h2{color:#8cffad;text-shadow:0 0 12px #00ff6630;letter-spacing:.03em}
-.brand-sub,.muted{color:#70a985}.container{max-width:1500px}
-.stat,.lead-card,#login{background:linear-gradient(145deg,#0b1710,#080e0b);border:1px solid #17452a;box-shadow:inset 0 0 25px #00ff6607,0 8px 24px #0009}
-.stat{position:relative;overflow:hidden}.stat:after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#22d366;box-shadow:0 0 12px #22d366}
-.stat span,.kvkey,.lead-sub{color:#75a889}.stat strong{color:#9bffb7;text-shadow:0 0 14px #00ff6630}
-.filters input,.filters select,#login input{background:#050b07;border:1px solid #205a35;color:#caffd8;border-radius:8px}
-.filters input:focus,.filters select:focus,#login input:focus{outline:1px solid #36e879;box-shadow:0 0 0 3px #36e87920}
-.btn,.action{background:#0c1b12;border:1px solid #24633b;color:#bfffd0;border-radius:8px}
-.btn:hover,.action:hover{filter:brightness(1.25);box-shadow:0 0 13px #20d45a25}
-.btn-primary,.action.primary{background:#174d2c;border-color:#35d66e;color:#caffd8}
-.action.danger{color:#ff8585;border-color:#743737;background:#241010}
-.lead-name{color:#a2ffb8;text-shadow:0 0 9px #00ff6622}.lead-card{border-radius:10px}
-.pill{border:1px solid #285239;background:#102218;color:#a7eabc}
-.pill.new{background:#30280b;border-color:#806d1b;color:#ffe68a}
-.pill.picked,.pill.yes{background:#103522;border-color:#267a47;color:#a5ffc0}
-.pill.closed{background:#102c20;border-color:#246342;color:#9bffc0}
-.pill.no{background:#321b0c;border-color:#80502a;color:#ffd0a0}
-.details,.actions{border-color:#17452a}.detail-section{background:#07110b;border:1px solid #153c25;border-radius:8px}
-.detail-section h4{color:#8cffad}.kvvalue{color:#e0ffe9}
-.live-strip{background:#07150c;border-color:#1c5b32}.live-indicator strong{color:#8cffad}
-.refresh-btn{background:#10351d!important;border-color:#2c9b50!important;color:#baffca!important}
-.empty{background:#08120b;border-color:#28613c;color:#83b895}.feedback{color:#83c99a}
-.enquadramento{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
-.legal-tag{display:inline-block;border:1px solid #267443;background:#0d2a18;color:#9effb8;border-radius:5px;padding:3px 6px;font-size:10px;font-weight:800}
-.legal-tag.mei{border-color:#9b8428;background:#30290b;color:#ffe58a}
-.legal-tag.porte{border-color:#286a89;background:#0a2430;color:#8cddff}
-@media(min-width:751px){.filters{grid-template-columns:minmax(220px,1fr) minmax(145px,180px) minmax(170px,210px) minmax(160px,200px)}}
-@media(max-width:750px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{padding:12px}.stat strong{font-size:23px}.filters{grid-template-columns:1fr}.container{padding:12px}}
+/* Organização compacta das métricas */
+.main-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0 12px}
+.main-stats .stat{padding:12px 15px;border-radius:12px}
+.main-stats .stat strong{font-size:23px;margin-top:3px;letter-spacing:-.5px}
+.legal-overview{margin:0 0 16px;padding:10px 12px;background:#11161d;border:1px solid #28303a;border-radius:12px}
+.legal-overview-title{display:flex;align-items:baseline;gap:10px;margin:0 0 9px;color:#e7ebf0;font-size:12px;font-weight:800}
+.legal-overview-title span{color:#8994a2;font-size:10px;font-weight:500}
+.legal-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.legal-stat{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:8px 9px;background:#171d25;border:1px solid #303946;border-radius:8px}
+.legal-stat strong{font-size:16px;color:#f1d45b;line-height:1.1}
+.legal-stat span{font-size:10px;color:#aab4c0;line-height:1.2}
+@media(max-width:900px){.legal-stats{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:750px){.main-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.main-stats .stat{padding:10px 12px}.main-stats .stat strong{font-size:21px}.legal-overview{padding:9px;margin-bottom:13px}.legal-overview-title{display:block}.legal-overview-title span{display:block;margin-top:3px}.legal-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.legal-stat{justify-content:flex-start;padding:8px}.legal-stat strong{min-width:24px}}
 </style></head><body><header class="header"><div class="header-inner"><img class="brand-logo" src="img/logo.jpg" alt="" onerror="this.style.display='none'"><div><div class="brand-title">Ponto de Coleta</div><div class="brand-sub">Painel de fichas</div></div><div class="live-strip" aria-label="Status de atualização do painel">
   <div class="live-indicator"><span id="liveDot" class="live-dot pending"></span><strong id="liveLabel">Conectando…</strong><span class="live-divider">•</span><span id="syncState">Aguardando atualização</span></div>
   <div class="live-right"><span id="clockNow" class="clock-now">--:--:--</span><span class="live-every">Atualiza a cada 15 s</span><button class="btn refresh-btn" id="rf" type="button">↻ Atualizar agora</button></div>
@@ -126,7 +108,23 @@ body{background:radial-gradient(ellipse at top,#0b2115 0%,#050907 58%);color:#d7
 <div id="login"><h2>Área administrativa</h2><p class="muted">Entre com a senha para acessar as fichas.</p><input id="pw" type="password" placeholder="Senha" autocomplete="current-password"><button class="btn btn-primary" id="go">Entrar</button><div class="err" id="e"></div></div>
 <div id="app" style="display:none">
 <div class="topbar"><div><h1>Fichas recebidas</h1><div class="muted" id="cnt"></div></div><div class="toolbar"><button class="btn btn-primary" id="copyPending">⧉ Copiar novas + Peguei</button><button class="btn" id="claimYes">✋ Pegar grupo: reunião</button><button class="btn" id="claimNo">✋ Pegar grupo: telefone</button><button class="btn" id="copyAll">⧉ Copiar histórico</button><button class="btn" id="backup">↓ Baixar JSON</button><button class="btn" id="importBackup">↑ Importar JSON</button><button class="btn" id="out">Sair</button></div></div>
-<div class="stats"><div class="stat"><span>Total de fichas</span><strong id="statTotal">0</strong></div><div class="stat"><span>Novas</span><strong id="statNew">0</strong></div><div class="stat"><span>Aceitaram reunião</span><strong id="statYes">0</strong></div><div class="stat"><span>Orientação por telefone</span><strong id="statNo">0</strong></div><div class="stat"><span>MEI</span><strong id="statMEI">0</strong></div><div class="stat"><span>LTDA / SLU</span><strong id="statLTDA">0</strong></div><div class="stat"><span>Empresário individual</span><strong id="statEI">0</strong></div><div class="stat"><span>Sociedade anônima</span><strong id="statSA">0</strong></div><div class="stat"><span>Empresas EPP</span><strong id="statEPP">0</strong></div><div class="stat"><span>Outros / não identificados</span><strong id="statOUT">0</strong></div></div>
+<div class="stats main-stats">
+<div class="stat"><span>Total de fichas</span><strong id="statTotal">0</strong></div>
+<div class="stat"><span>Novas</span><strong id="statNew">0</strong></div>
+<div class="stat"><span>Aceitaram reunião</span><strong id="statYes">0</strong></div>
+<div class="stat"><span>Orientação por telefone</span><strong id="statNo">0</strong></div>
+</div>
+<div class="legal-overview">
+  <div class="legal-overview-title">Perfil das empresas <span>Classificação conforme os dados disponíveis do CNPJ</span></div>
+  <div class="legal-stats">
+    <div class="legal-stat"><strong id="statMEI">0</strong><span>MEI</span></div>
+    <div class="legal-stat"><strong id="statLTDA">0</strong><span>LTDA / SLU</span></div>
+    <div class="legal-stat"><strong id="statEI">0</strong><span>Empresário individual</span></div>
+    <div class="legal-stat"><strong id="statSA">0</strong><span>S/A</span></div>
+    <div class="legal-stat"><strong id="statEPP">0</strong><span>EPP</span></div>
+    <div class="legal-stat"><strong id="statOUT">0</strong><span>Outros / sem dados</span></div>
+  </div>
+</div>
 <div class="filters"><input id="search" type="search" placeholder="Buscar por nome, CNPJ, CPF, telefone…"><select id="statusFilter" aria-label="Filtrar por situação"><option value="todos">Todos os status</option><option value="novo">Novas</option><option value="contatado">Peguei</option><option value="fechado">Fechadas</option></select><select id="legalFilter" aria-label="Filtrar natureza jurídica"><option value="todos">Todos os tipos de empresa</option><option value="MEI">MEI</option><option value="LTDA">LTDA / SLU</option><option value="EI">Empresário individual</option><option value="SA">Sociedade anônima</option><option value="EIRELI">EIRELI</option><option value="OUT">Outros / não identificado</option></select><select id="meetingFilter" aria-label="Filtrar reunião"><option value="todos">Todas as reuniões</option><option value="aceitou">Aceitou reunião</option><option value="nao_aceitou">Orientação por telefone</option><option value="pendente">Sem resposta</option></select></div>
 <div class="list-heading"><h2>Cadastros</h2><span class="muted" id="shown"></span></div><div id="list"></div>
 <input type="file" id="jsonFile" accept=".json,application/json" hidden><div class="feedback" id="backupInfo"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div>

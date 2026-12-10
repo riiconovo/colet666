@@ -228,11 +228,26 @@ try{var r=await fetch("/api/lead",{method:"POST",headers:{"Content-Type":"applic
 try{if(typeof window.fbq==="function")window.fbq("track","Lead",{content_name:"Cadastro ponto de coleta"})}catch(e){}
 try{if(window.ttq&&typeof window.ttq.track==="function")window.ttq.track("Lead",{content_name:"Cadastro ponto de coleta"})}catch(e){}
 $("ld").classList.add("hide");show("done")}
-catch(x){$("ld").classList.add("hide");btn.disabled=false;submitting=false;err.textContent=x.e==="db"?"Não foi possível acessar o banco de dados. Verifique a configuração na Vercel.":x.e==="duplicate"?(x.field==="cpf"?"Já existe uma ficha cadastrada com este CPF. Aguarde o contato da equipe.":"Já existe uma ficha cadastrada com este CNPJ. Aguarde o contato da equipe."):x.e==="inativo"?"CNPJ inativo. Confira os dados.":"Não foi possível enviar a ficha. Tente novamente."}};
+catch(x){$("ld").classList.add("hide");btn.disabled=false;submitting=false;err.textContent=x.e==="db"?"Não foi possível acessar o banco de dados. Verifique a configuração na Vercel.":x.e==="duplicate"?(x.field==="cpf"?"Este CPF já possui uma ficha cadastrada.":"Este CNPJ já possui uma ficha cadastrada."):x.e==="inativo"?"CNPJ inativo. Confira os dados.":"Não foi possível enviar a ficha. Tente novamente."}};
 $("send").onclick=async function(){
 var l={nome:$("nome").value.trim(),cpf:$("cpf").value,cnpj:$("cnpj").value,fant:$("fant").value.trim(),cid:$("cid").value.trim(),seg:$("seg").value,m2:$("m2").value,fat:$("fat").value,zap:$("zap").value,mail:$("mail").value.trim(),quiz:ans.join(" | "),website:$("website").value,consent:$("ok").checked},e="";
 if(l.nome.split(" ").length<2)e="Informe o nome completo.";else if(!vCPF(l.cpf))e="CPF inválido.";else if(!vCNPJ(l.cnpj))e="CNPJ inválido.";else if(cnpjAtivo===false)e="Este CNPJ não está ativo na Receita.";else if(!l.fant||!l.cid||!l.seg||!l.m2||!l.fat)e="Preencha todos os campos.";else if(dg(l.zap).length<10)e="WhatsApp inválido.";else if(!l.consent)e="É necessário autorizar o contato.";
-$("err").textContent=e;if(e)return;cadastro=l;$("send").disabled=true;
-await loadingFor(2800,["Conferindo os dados preenchidos...","Preparando as perguntas da operação...","Pronto! Você está quase lá."]);qualStep=0;renderQual();$("send").disabled=false;
+$("err").textContent=e;if(e)return;
+// Verifica CPF e CNPJ no histórico do Redis antes de liberar qualquer outra etapa.
+var sendBtn=$("send");sendBtn.disabled=true;$("err").textContent="Verificando se já existe uma ficha com esses dados...";
+try{
+  var check=await fetch("/api/check-duplicate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({cpf:l.cpf,cnpj:l.cnpj})});
+  var checkData=await check.json().catch(function(){return {}});
+  if(!check.ok)throw new Error(checkData.error||"check");
+  if(checkData.duplicate){
+    $("err").textContent=checkData.field==="cpf"?"Este CPF já possui uma ficha cadastrada. Não é possível enviar outro cadastro.":"Este CNPJ já possui uma ficha cadastrada. Não é possível enviar outro cadastro.";
+    sendBtn.disabled=false;return;
+  }
+}catch(checkError){
+  $("err").textContent="Não foi possível verificar o histórico de cadastros. Tente novamente em instantes.";
+  sendBtn.disabled=false;return;
+}
+cadastro=l;$("err").textContent="";
+await loadingFor(2800,["Dados conferidos...","Preparando as perguntas da operação...","Pronto! Você está quase lá."]);qualStep=0;renderQual();sendBtn.disabled=false;
 };
 </script></body></html>

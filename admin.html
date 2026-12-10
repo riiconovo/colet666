@@ -98,8 +98,8 @@ body{background:#090b0e;color:#edf0f3}
 <div class="list-heading"><h2>Cadastros</h2><span class="muted" id="shown"></span></div><div id="list"></div>
 <input type="file" id="jsonFile" accept=".json,application/json" hidden><div class="feedback" id="backupInfo"></div><div class="feedback" id="feedback" role="status" aria-live="polite"></div>
 </div></main><div id="toast" class="toast" role="status" aria-live="polite"></div><script>
-var $=function(i){return document.getElementById(i)},PW=sessionStorage.getItem("pw")||"";
-function api(m,q,b){return fetch("/api/leads"+(q||""),{method:m,headers:{"x-admin-password":PW,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined})}
+var $=function(i){return document.getElementById(i)},PW=(sessionStorage.getItem("pw")||"").trim();
+function api(m,q,b){return fetch("/api/leads"+(q||""),{method:m,cache:"no-store",headers:{"x-admin-password":PW,"Content-Type":"application/json"},body:b?JSON.stringify(b):undefined})}
 function dg(s){return String(s||"").replace(/\D/g,"")}
 function dados(D){return [["Razão social",D.razao],["Natureza jurídica",D.natureza],["Porte",D.porte],["Faixa de faturamento",D.faixa],["Capital social",D.capital?"R$ "+D.capital:""],["Situação",D.situacao+(D.data_situacao?" desde "+D.data_situacao:"")],["Abertura",D.abertura],["CNAE principal",D.cnae],["Regime",[D.simples,D.mei].filter(Boolean).join(" · ")],["Endereço",D.endereco],["Telefone (Receita)",D.telefone],["E-mail (Receita)",D.email_receita],["Sócios",D.socios]].filter(function(x){return x[1]})}
 function dadosCPF(d){return [["Status CPF",d.status],["Nome CPF",d.nome],["Nome da mãe",d.nome_mae],["Nascimento",d.data_nascimento],["Idade",d.idade==null?"":d.idade+" anos"],["Aniversário",d.aniversario],["Sexo",d.sexo]].filter(x=>x[1]!==undefined&&x[1]!==null&&x[1]!=="")}
@@ -260,7 +260,7 @@ $("claimYes").onclick=()=>claimMeetingGroup("aceitou");
 $("claimNo").onclick=()=>claimMeetingGroup("nao_aceitou");
 $("copyPending").onclick=()=>copyBulk("pending");
 $("copyAll").onclick=()=>copyBulk("all");
-$("go").onclick=function(){PW=$("pw").value;sessionStorage.setItem("pw",PW);load()};
+$("go").onclick=function(){PW=$("pw").value.trim();if(!PW){$("e").textContent="Digite a senha de acesso.";return}sessionStorage.setItem("pw",PW);load()};
 $("pw").onkeydown=function(e){if(e.key==="Enter")$("go").click()};
 $("rf").onclick=()=>load();$("out").onclick=function(){sessionStorage.removeItem("pw");PW="";$("app").style.display="none";$("login").style.display="block"};
 $("meetingFilter").onchange=renderFiltered;$("statusFilter").onchange=renderFiltered;

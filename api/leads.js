@@ -1,6 +1,13 @@
 const crypto = require('crypto');
 const db = require('./_db');
-const ok = (p) => { const a = Buffer.from(String(p || '')), b = Buffer.from(process.env.ADMIN_PASSWORD || '593120'); return b.length > 0 && a.length === b.length && crypto.timingSafeEqual(a, b); };
+const ok = (p) => {
+  const supplied = String(p == null ? '' : p).trim();
+  const configured = String(process.env.ADMIN_PASSWORD || '593120').trim();
+  if (!supplied || !configured) return false;
+  const a = Buffer.from(supplied, 'utf8');
+  const b = Buffer.from(configured, 'utf8');
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+};
 module.exports = async (req, res) => {
   if (!ok(req.headers['x-admin-password'])) { await new Promise((r) => setTimeout(r, 1500)); return res.status(401).json({ error: 'auth' }); }
   const id = String(req.query.id || '');

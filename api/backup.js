@@ -6,9 +6,10 @@ const authorized = value => {
   // Mantém a mesma regra de autenticação usada em api/leads.js.
   // Se ADMIN_PASSWORD existir na Vercel, ela prevalece; caso contrário,
   // utiliza a senha padrão já aceita pelo painel legado.
-  const secret = process.env.ADMIN_PASSWORD || '593120';
-  if (!value) return false;
-  const a = Buffer.from(String(value)), b = Buffer.from(secret);
+  const secret = String(process.env.ADMIN_PASSWORD || '593120').trim();
+  const supplied = String(value == null ? '' : value).trim();
+  if (!supplied || !secret) return false;
+  const a = Buffer.from(supplied, 'utf8'), b = Buffer.from(secret, 'utf8');
   return a.length === b.length && crypto.timingSafeEqual(a, b);
 };
 const readAll = async () => {
